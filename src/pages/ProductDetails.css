@@ -1,0 +1,93 @@
+/* Product detail container */
+.product-detail-container {
+  width: 90%;
+  max-width: 900px;
+  margin: 40px auto;
+  font-family: Arial, sans-serif;
+}
+
+/* Card layout */
+.product-detail-card {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  padding: 20px;
+  border: 1px solid #ddd;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+}
+
+/* Product image */
+.product-detail-card img {
+  flex: 1;
+  max-width: 300px;
+  border-radius: 10px;
+  object-fit: cover;
+}
+
+/* Product info */
+.product-info {
+  flex: 2;
+  min-width: 250px;
+}
+
+.product-info h2 {
+  margin-bottom: 10px;
+  color: #333;
+}
+
+.product-info p {
+  margin: 6px 0;
+  font-size: 15px;
+  color: #555;
+}
+
+.product-info .price {
+  font-weight: bold;
+  color: #4caf50;
+  font-size: 18px;
+}
+
+.product-info .stock {
+  font-size: 14px;
+  color: #666;
+}
+
+/* Buttons */
+.action-buttons {
+  margin-top: 15px;
+}
+
+.action-buttons button {
+  margin-right: 10px;
+  margin-top: 8px;
+  padding: 10px 18px;
+  border: none;
+  border-radius: 6px;
+  background: #4caf50;
+  color: white;
+  font-size: 14px;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+.action-buttons button:hover {
+  background: #45a049;
+}
+
+.action-buttons button.secondary {
+  background: #2196f3;
+}
+
+.action-buttons button.secondary:hover {
+  background: #1976d2;
+}
+
+.action-buttons button.danger {
+  background: #f44336;
+}
+
+.action-buttons button.danger:hover {
+  background: #d32f2f;
+}

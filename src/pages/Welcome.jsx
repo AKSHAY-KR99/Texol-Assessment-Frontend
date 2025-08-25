@@ -3,6 +3,7 @@ import { useNavigate } from "react-router-dom";
 import { toast, ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import socket from "../Socket";
+import "./WelcomPage.css";
 
 const baseURL = import.meta.env.VITE_BASE_URL;
 
@@ -79,19 +80,22 @@ const WelcomePage = () => {
     };
 
     return (
-        <div>
-            <ToastContainer position="top-right" autoClose={3000} /> {/* Toast container */}
+        <div className="welcome-container">
+            <ToastContainer position="top-right" autoClose={3000} />
 
             <h2>Welcome</h2>
             <p>You are logged in!</p>
-            <button onClick={() => navigate("/cart")}>Go to Cart</button>
-            <button onClick={() => navigate("/orders")} style={{ marginLeft: "10px" }}>
-                Orders
-            </button>
-            <button onClick={handleLogout}>Logout</button>
+
+            <div className="action-buttons">
+                <button onClick={() => navigate("/cart")}>Go to Cart</button>
+                <button className="secondary" onClick={() => navigate("/orders")}>
+                    Orders
+                </button>
+                <button className="danger" onClick={handleLogout}>Logout</button>
+            </div>
 
             {currentUser?.role === "admin" && (
-                <div style={{ margin: "20px 0" }}>
+                <div className="admin-section">
                     <button onClick={() => navigate("/product/add")}>Add Product</button>
                 </div>
             )}
@@ -100,43 +104,36 @@ const WelcomePage = () => {
             {products.length === 0 ? (
                 <p>No products found.</p>
             ) : (
-                <div>
+                <div className="product-list">
                     {products.map((product) => (
-                        <div
-                            key={product.product_id}
-                            style={{
-                                border: "1px solid black",
-                                margin: "10px",
-                                padding: "10px",
-                            }}
-                        >
+                        <div key={product.product_id} className="product-card">
                             <h4>{product.name}</h4>
                             <p>{product.description}</p>
-                            <p>Price: ₹{product.price}</p>
+                            <p className="price">₹{product.price}</p>
                             <img
                                 src={`${baseURL}/media/image_url/${product.image_url}`}
                                 alt={product.name}
-                                width="150"
                             />
-                            <br />
-                            <button onClick={() => navigate(`/product/${product.product_id}`)}>
-                                View
-                            </button>
-
-                            {currentUser?.role === "admin" && (
-                                <button
-                                    onClick={() => navigate(`/product/edit/${product.product_id}`)}
-                                    style={{ marginLeft: "10px" }}
-                                >
-                                    Edit
+                            <div className="product-actions">
+                                <button onClick={() => navigate(`/product/${product.product_id}`)}>
+                                    View
                                 </button>
-                            )}
+                                {currentUser?.role === "admin" && (
+                                    <button
+                                        className="secondary"
+                                        onClick={() => navigate(`/product/edit/${product.product_id}`)}
+                                    >
+                                        Edit
+                                    </button>
+                                )}
+                            </div>
                         </div>
                     ))}
                 </div>
             )}
         </div>
     );
+
 };
 
 export default WelcomePage;

@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import Header from "./Header";
+import "./ProductDetails.css"
 const baseURL = import.meta.env.VITE_BASE_URL;
 
 const ProductDetailPage = () => {
@@ -101,36 +102,38 @@ const ProductDetailPage = () => {
   if (!product) return <p>Loading...</p>;
 
   return (
-    <div>
+    <div className="product-detail-container">
       <Header />
-      <h2>{product.name}</h2>
-      <p>{product.description}</p>
-      <p>Price: ₹{product.price}</p>
-      <p>Stock: {product.stock}</p>
-      <img
-        src={`${baseURL}/media/image_url/${product.image_url}`}
-        alt={product.name}
-        width="200"
-      />
-      <br />
-      <button onClick={handleAddToCart}>Add to Cart</button>
-      <br />
-      <button onClick={() => navigate("/welcome")}>Back</button>
 
-      {/* 👇 Show Delete button only for admins */}
-      {role === "admin" && (
-        <>
-          <br />
-          <button
-            onClick={handleDeleteProduct}
-            style={{ background: "red", color: "white" }}
-          >
-            Delete Product
-          </button>
-        </>
-      )}
+      <div className="product-detail-card">
+        <img
+          src={`${baseURL}/media/image_url/${product.image_url}`}
+          alt={product.name}
+        />
+
+        <div className="product-info">
+          <h2>{product.name}</h2>
+          <p>{product.description}</p>
+          <p className="price">₹{product.price}</p>
+          <p className="stock">Stock: {product.stock}</p>
+
+          <div className="action-buttons">
+            <button onClick={handleAddToCart}>Add to Cart</button>
+            <button className="secondary" onClick={() => navigate("/welcome")}>
+              Back
+            </button>
+
+            {role === "admin" && (
+              <button className="danger" onClick={handleDeleteProduct}>
+                Delete Product
+              </button>
+            )}
+          </div>
+        </div>
+      </div>
     </div>
   );
+
 };
 
 export default ProductDetailPage;

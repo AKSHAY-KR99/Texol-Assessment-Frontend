@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
+import "./LoginCss.css";
 const baseURL = import.meta.env.VITE_BASE_URL;
 
 const LoginPage = () => {
@@ -29,27 +30,27 @@ const LoginPage = () => {
   };
 
   return (
-    <div>
+    <div className="form-container">
       <h2>Login</h2>
       <input
         type="email"
         placeholder="Email"
         value={email}
         onChange={(e) => setEmail(e.target.value)}
-      />{" "}
-      <br />
+      />
       <input
         type="password"
         placeholder="Password"
         value={password}
         onChange={(e) => setPassword(e.target.value)}
-      />{" "}
-      <br />
+      />
       <button onClick={handleLogin}>Login</button>
-      <br />
-      <button onClick={() => navigate("/register")}>Go to Register</button>
+      <button className="secondary" onClick={() => navigate("/register")}>
+        Go to Register
+      </button>
     </div>
   );
+
 };
 
 export default LoginPage;
